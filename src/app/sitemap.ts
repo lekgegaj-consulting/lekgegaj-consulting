@@ -1,6 +1,3 @@
 import { base, pages, path } from '@/lib/site'
-export default function sitemap() {
-  return pages.flatMap((page) =>
-    (['en', 'sq'] as const).map((lang) => ({ url: base + path(lang, page) })),
-  )
-}
+import { practices, practicePath } from '@/lib/practices'
+export default function sitemap(){return (['en','sq'] as const).flatMap(lang=>[...pages.map(p=>({url:base+path(lang,p)})),...practices.map(p=>({url:base+practicePath(lang,p[0])}))])}

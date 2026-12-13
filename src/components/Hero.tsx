@@ -14,10 +14,10 @@ import {
   Play,
   Phone,
 } from 'lucide-react'
-import { names, pages, path, Lang, Page, phone, whatsapp } from '@/lib/site'
+import { names, navPages, path, Lang, Page, phone, whatsapp, consultation, displayPhone } from '@/lib/site'
 
-const slides = ['port', 'city', 'arena', 'castle', 'coast']
-export function Hero({ lang, page }: { lang: Lang; page: Page }) {
+const slides = ['port', 'city', 'advice', 'arena', 'castle', 'coast']
+export function Hero({ lang, page, detail }: { lang: Lang; page: Page; detail?: { title: string; image: string; alternate: string } }) {
   const sq = lang === 'sq',
     home = page === 'home',
     nav = names[lang]
@@ -59,7 +59,7 @@ export function Hero({ lang, page }: { lang: Lang; page: Page }) {
   const consult = sq ? 'Kërkoni konsultë' : 'Book a Consultation'
   const backgrounds = home
     ? slides
-    : [page === 'services' ? 'city' : page === 'about' ? 'castle' : 'port']
+    : [detail?.image || (page === 'services' ? 'city' : page === 'about' ? 'castle' : 'port')]
   return (
     <header
       ref={hero}
@@ -98,7 +98,7 @@ export function Hero({ lang, page }: { lang: Lang; page: Page }) {
           />
         </a>
         <nav className={open ? 'shown' : ''}>
-          {pages.map((p) => (
+          {navPages.map((p) => (
             <a
               key={p}
               aria-current={page === p ? 'page' : undefined}
@@ -108,8 +108,9 @@ export function Hero({ lang, page }: { lang: Lang; page: Page }) {
             </a>
           ))}
           <a className="mobile" href={phone}>
-            <Phone size={16} /> +355 68 208 2624
+            <Phone size={16} /> {displayPhone}
           </a>
+          <a className="mobile" href={consultation(lang)}>{consult}</a>
           <a className="mobile" href={whatsapp}>
             WhatsApp
           </a>
@@ -135,16 +136,16 @@ export function Hero({ lang, page }: { lang: Lang; page: Page }) {
             </button>
             {languages && (
               <div>
-                <a lang="en" href={path('en', page)}>
+                <a lang="en" href={detail ? path('en', page) + '/' + detail.alternate.split('/').pop() : path('en', page)}>
                   English
                 </a>
-                <a lang="sq" href={path('sq', page)}>
+                <a lang="sq" href={detail ? path('sq', page) + '/' + detail.alternate.split('/').pop() : path('sq', page)}>
                   Shqip
                 </a>
               </div>
             )}
           </div>
-          <a className="bordered" href="#office">
+          <a className="bordered" href={consultation(lang)}>
             {consult}
             <ArrowUpRight size={17} />
           </a>
@@ -169,11 +170,11 @@ export function Hero({ lang, page }: { lang: Lang; page: Page }) {
             </h1>
             <p>
               {sq
-                ? 'Këshillim ligjor dhe strategjik për individë dhe kompani në Shqipëri dhe jashtë saj.'
-                : 'Legal counsel and strategic business advice for individuals and companies in Albania and abroad.'}
+                ? 'Këshillim ligjor, mbrojtje penale dhe këshillim strategjik për individë dhe kompani në Shqipëri dhe jashtë saj.'
+                : 'Legal counsel, criminal defence and strategic business advice for individuals and companies in Albania and abroad.'}
             </p>
             <div className="flex flex-wrap gap-4">
-              <a className="gold" href="#office">
+              <a className="gold" href={consultation(lang)}>
                 {consult}
                 <ArrowUpRight size={19} />
               </a>
@@ -181,10 +182,12 @@ export function Hero({ lang, page }: { lang: Lang; page: Page }) {
                 {sq ? 'Shërbimet tona' : 'Our Services'}
                 <ArrowRight size={18} />
               </a>
+              <a className="ghost" href={phone}>{sq ? 'Na telefononi' : 'Call Us'}</a>
+              <a className="ghost" href={whatsapp}>WhatsApp</a>
             </div>
           </>
         ) : (
-          <h1>{nav[page]}</h1>
+          <h1>{detail?.title || nav[page]}</h1>
         )}
       </div>
       {home && (

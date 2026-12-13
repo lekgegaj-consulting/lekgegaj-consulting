@@ -20,10 +20,15 @@ import {
   whatsapp,
   email,
   maps,
+  mapEmbed,
   directions,
+  contactName,
+  displayPhone,
+  consultation,
   pages,
 } from '@/lib/site'
 import { Hero } from './Hero'
+import { practices, practicePath } from '@/lib/practices'
 
 export function meta(lang: Lang, page: Page) {
   const title =
@@ -76,7 +81,7 @@ const schema = {
     postalCode: '2001',
     addressCountry: 'AL',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 41.315067, longitude: 19.445697 },
+
 }
 
 export function Site({ lang, page }: { lang: Lang; page: Page }) {
@@ -189,12 +194,7 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
                   <ArrowUpRight />
                 </a>
               ) : (
-                <>
-                  <h3>Av. Tone Lekgegaj</h3>
-                  {legal}
-                  <h3>Pjerin Lekgegaj</h3>
-                  {business}
-                </>
+                <p>{tr('We combine legal analysis with practical commercial advice. Each engagement starts with a review of your circumstances and an agreement on the scope of assistance.', 'Ndërthurim analizën juridike me këshillimin praktik tregtar. Çdo angazhim nis me shqyrtimin e rrethanave tuaja dhe përcaktimin e fushës së asistencës.')}</p>
               )}
             </div>
           </section>
@@ -238,6 +238,25 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
             </div>
           </section>
         )}
+        {(home || page === 'services') && (
+          <section className="wrap practice-area">
+            <div className="label">{tr('Practice areas', 'Fushat e praktikës')}</div>
+            <h2>{tr('Legal clarity. Practical direction.', 'Qartësi ligjore. Orientim praktik.')}</h2>
+            <div className="practice-grid">{practices.map(([slug,en,sq,de,ds]) => (
+              <a key={slug} className="practice-card" href={practicePath(lang,slug)}>
+                <span className="label">{slug === 'business-consulting' ? business : legal}</span>
+                <h3>{tr(en,sq)}</h3><p>{tr(de,ds)}</p><ArrowUpRight />
+              </a>
+            ))}</div>
+          </section>
+        )}
+        {home && (
+          <>
+            <section className="feature-band dark"><div className="wrap split"><Image src="/advice.webp" alt="" width={780} height={550}/><div><div className="label">{tr('Defence & disputes','Mbrojtje dhe mosmarrëveshje')}</div><h2>{tr('Protecting your rights','Mbrojtja e të drejtave tuaja')}</h2><p>{tr('Discuss criminal proceedings, civil claims and court representation with our office. We review your situation and identify the next steps.', 'Diskutoni me zyrën tonë procedimet penale, pretendimet civile dhe përfaqësimin gjyqësor. Shqyrtojmë situatën tuaj dhe identifikojmë hapat e mëtejshëm.')}</p><a className="textlink" href={practicePath(lang,'criminal-law')}>{tr('Explore criminal defence','Zbuloni mbrojtjen penale')} <ArrowUpRight/></a></div></div></section>
+            <section className="wrap split"><div><div className="label">{tr('Business & international clients','Biznesi dhe klientët ndërkombëtarë')}</div><h2>{tr('Build with confidence in Albania','Zhvillohuni me siguri në Shqipëri')}</h2><p>{tr('From commercial contracts and business planning to residence-related questions, discuss your priorities with our Durrës office.', 'Nga kontratat tregtare dhe planet e biznesit deri te çështjet e qëndrimit, diskutoni prioritetet tuaja me zyrën tonë në Durrës.')}</p><a className="textlink" href={practicePath(lang,'business-consulting')}>{tr('Business consulting','Konsulencë biznesi')} <ArrowUpRight/></a></div><Image src="/city.webp" alt="" width={780} height={550}/></section>
+            <section className="feature-band light-band"><div className="wrap split"><Image src="/coast.webp" alt="" width={780} height={550}/><div><div className="label">{tr('Property & investment enquiries','Pyetje për pronën dhe investimet')}</div><h2>{tr('Planning your next step?','Po planifikoni hapin e radhës?')}</h2><p>{tr('For property or investment enquiries in Albania, contact us to discuss your situation and confirm whether we can assist.', 'Për pyetje lidhur me pronën ose investimet në Shqipëri, na kontaktoni për të diskutuar situatën tuaj dhe për të konfirmuar nëse mund t’ju ndihmojmë.')}</p><a className="textlink" href={consultation(lang)}>{tr('Request a consultation','Kërkoni konsultë')} <ArrowUpRight/></a></div></div></section>
+          </>
+        )}
         {(home || page === 'about') && (
           <section className="wrap">
             <div className="label">{tr('Our approach', 'Qasja jonë')}</div>
@@ -275,6 +294,15 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
             </div>
           </section>
         )}
+        {(home || page === 'insights') && <section className="wrap" id="insights"><div className="label">{tr('Legal Insights','Informacione ligjore')}</div><h2>{tr('Understand the questions that matter','Kuptoni çështjet që kanë rëndësi')}</h2><p>{tr('Our editorial topics are listed below. Verified legal publications will appear here when available.', 'Temat tona editoriale renditen më poshtë. Publikimet ligjore të verifikuara do të shfaqen këtu kur të jenë të disponueshme.')}</p><div className="topic-grid">{[['Albanian legislation','Legjislacioni shqiptar'],['Criminal law','E drejta penale'],['Business law','E drejta tregtare'],['Court practice','Praktika gjyqësore'],['Foreign investment','Investimet e huaja'],['Real estate','Pasuritë e paluajtshme'],['Immigration','Migracioni'],['Legal updates','Përditësime ligjore']].map(([en,sq])=><span key={en}>{tr(en,sq)}</span>)}</div>{home && <a className="textlink" href={path(lang,'insights')}>{tr('Explore topics','Zbuloni temat')} <ArrowUpRight/></a>}</section>}
+        {home && <section className="light-band"><div className="wrap"><div className="label">FAQ</div><h2>{tr('Your first consultation','Konsulta juaj e parë')}</h2>{[
+          [tr('How do I request a consultation?','Si të kërkoj një konsultë?'),tr('Contact us by telephone, email or WhatsApp to discuss availability and your needs.','Na kontaktoni me telefon, email ose WhatsApp për të diskutuar disponueshmërinë dhe nevojat tuaja.')],
+          [tr('What should I prepare?','Çfarë duhet të përgatis?'),tr('A short description of the matter, relevant dates and any documents you wish to discuss. Avoid sharing sensitive files before agreeing a secure channel.','Një përshkrim të shkurtër të çështjes, datat përkatëse dhe dokumentet që dëshironi të diskutoni. Mos dërgoni dokumente të ndjeshme pa rënë dakord për një kanal të sigurt.')],
+          [tr('Can I contact you from abroad?','A mund t’ju kontaktoj nga jashtë vendit?'),tr('Yes, you can make an initial enquiry by email or WhatsApp. We can discuss the scope and practical arrangements.','Po, mund të dërgoni një kërkesë fillestare me email ose WhatsApp. Mund të diskutojmë fushën e asistencës dhe organizimin praktik.')]
+        ].map(([q,a])=><details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div></section>}
+        {page === 'privacy' && <section className="wrap prose-copy"><h2>{tr('Contact and external services','Kontakti dhe shërbimet e jashtme')}</h2><p>{tr('This site provides direct links to email, telephone, WhatsApp and Google Maps. External services have their own privacy terms. Please do not send confidential case documents until a suitable communication channel is agreed. For privacy enquiries contact the office using the details below.', 'Faqja ofron lidhje të drejtpërdrejta me emailin, telefonin, WhatsApp dhe Google Maps. Shërbimet e jashtme kanë kushtet e tyre të privatësisë. Mos dërgoni dokumente konfidenciale pa përcaktuar një kanal të përshtatshëm komunikimi. Për pyetje mbi privatësinë kontaktoni zyrën me të dhënat më poshtë.')}</p></section>}
+        {page === 'disclaimer' && <section className="wrap prose-copy"><h2>{tr('General information','Informacion i përgjithshëm')}</h2><p>{tr('Website information is general and does not constitute advice on a specific matter. Contacting the office does not by itself establish an engagement. The scope of any assistance must be agreed separately; no outcome is guaranteed.', 'Informacioni në faqe është i përgjithshëm dhe nuk përbën këshillë për një çështje konkrete. Kontaktimi i zyrës nuk krijon në vetvete një marrëdhënie angazhimi. Fusha e asistencës përcaktohet veçmas; asnjë rezultat nuk garantohet.')}</p></section>}
+        <section className="consult-band"><div className="wrap"><div><div className="label">{tr('Start a conversation','Filloni një bisedë')}</div><h2>{tr('Your next step begins here.','Hapi juaj i radhës nis këtu.')}</h2></div><a className="gold" href={consultation(lang)}>{tr('Book a consultation','Kërkoni konsultë')} <ArrowUpRight/></a></div></section>
         <section id="office" className="dark">
           <div className="wrap split">
             <Image
@@ -296,7 +324,7 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
               </a>
               <a href={phone}>
                 <Phone />
-                Pjerin · +355 68 208 2624
+                {contactName} · {displayPhone}
               </a>
               <a href={'mailto:' + email}>
                 <Mail />
@@ -312,10 +340,12 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
                   {tr('Get directions', 'Shihni itinerarin')}
                 </a>
               </div>
+              <p>{tr("The office entrance is on the left when facing the building. The embedded map is approximate; use the supplied location link for the office.", "Hyrja e zyrës ndodhet në të majtë kur shikoni fasadën. Harta e integruar është e përafërt; përdorni lidhjen e vendndodhjes së zyrës.")}</p>
+              <a className="textlink" href={maps}>{tr("Open in Google Maps", "Hapni në Google Maps")} <ArrowUpRight /></a>
               <iframe
                 loading="lazy"
                 title={tr('Office location', 'Vendndodhja e zyrës')}
-                src={maps + '&z=17&output=embed&hl=' + lang}
+                src={mapEmbed + '&hl=' + lang}
                 width="100%"
                 height="255"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -324,6 +354,7 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
           </div>
         </section>
       </main>
+      <a className="floating-chat" href={whatsapp} aria-label="WhatsApp"><MessageCircle size={25}/><span>WhatsApp</span></a>
       <footer>
         <div className="wrap flex flex-wrap items-center justify-between gap-6">
           <span>© 2026 Lekgegaj Consulting</span>
