@@ -137,7 +137,7 @@ Durrës, Albania
 **General Inquiries**
 **Icon:** Mail  
 **Title:** Email Us  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Button:** "Send Email"
 
 ---
@@ -324,7 +324,7 @@ We are committed to delivering results that exceed expectations, building long-t
 **General Inquiries**
 **Icon:** Mail  
 **Title:** Email Us  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Button:** "Send Email"
 
 ---
@@ -368,7 +368,7 @@ Durrës, Albania
 **Company Name:** Lekgegaj Consulting
 
 **Contact Information:**
-Email: info@lekgegaj-consulting.com  
+Email: lekgegaj.consulting@gmail.com
 Phone: +355 68 208 2624 (Pjerin)
 Address: Lagjia nr.11, Rr. "Aleksander Goga", Pazari Bizantin, Durrës, Albania
 
@@ -523,7 +523,7 @@ Durrës, Shqipëri
 **Pyetje të Përgjithshme**
 **Ikona:** Postë  
 **Titull:** Na Dërgoni Email  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Butoni:** "Dërgoni Email"
 
 ---
@@ -711,7 +711,7 @@ Ne jemi të angazhuar për të dhënë rezultate që tejkalojnë pritshmëritë,
 **Pyetje të Përgjithshme**
 **Ikona:** Postë  
 **Titull:** Na Dërgoni Email  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Butoni:** "Dërgoni Email"
 
 ---
@@ -755,7 +755,7 @@ Durrës, Shqipëri
 **Emri i Kompanisë:** Lekgegaj Consulting
 
 **Informacioni Kontakti:**
-Email: info@lekgegaj-consulting.com  
+Email: lekgegaj.consulting@gmail.com
 Telefoni: +355 68 208 2624 (Pjerin)
 Adresa: Lagjia nr.11, Rr. "Aleksander Goga", Pazari Bizantin, Durrës, Shqipëri
 

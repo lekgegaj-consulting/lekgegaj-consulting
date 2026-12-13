@@ -1,163 +1,220 @@
 import Image from 'next/image'
 import {
   ArrowUpRight,
-  Briefcase,
-  Scale,
   MapPin,
   Phone,
-  MessageCircle,
-  Navigation,
   Mail,
   Plus,
+  Navigation,
+  MessageCircle,
 } from 'lucide-react'
+import { Hero } from './Hero'
+import { catalog, Entry } from '@/lib/content'
 import {
-  base,
-  names,
-  path,
   Lang,
   Page,
-  phone,
-  whatsapp,
-  email,
-  maps,
-  directions,
-  pages,
+  office as o,
+  names,
+  path,
+  base,
+  menu,
+  request,
+  consult,
 } from '@/lib/site'
-import { Hero } from './Hero'
 
-export function meta(lang: Lang, page: Page) {
+function content(l: Lang, p: Page, slug?: string) {
+  const sq = l === 'sq'
+  const entry =
+    p === 'services' || p === 'insights'
+      ? catalog[p].find((x) => x.slug === slug)
+      : undefined
   const title =
-    (page === 'home'
-      ? lang === 'sq'
+    entry?.[l][0] ??
+    (p === 'home'
+      ? sq
         ? 'Konsulencë ligjore dhe biznesi'
         : 'Legal & Business Consulting'
-      : names[lang][page]) + ' | Lekgegaj Consulting, Durrës'
-  const url = base + path(lang, page)
-  const description =
-    lang === 'sq'
-      ? 'Përfaqësim në gjykatë, leje qëndrimi, kontrata tregtare dhe këshillim biznesi nga zyra jonë në Durrës.'
-      : 'Court representation, residence permits, commercial contracts and business planning from our office in Durrës, Albania.'
+      : p === 'insights'
+        ? sq
+          ? 'Botime juridike'
+          : 'Legal Insights'
+        : names[l][p])
+  const descriptions = {
+    home: sq
+      ? 'Mbrojtje penale, përfaqësim gjyqësor dhe këshillim biznesi në Durrës, Shqipëri.'
+      : 'Criminal defence, court representation and business consulting in Durrës, Albania.',
+    about: sq
+      ? 'Njihuni me veprimtarinë dhe parimet e punës së Lekgegaj Consulting.'
+      : 'Learn about the practice and working principles of Lekgegaj Consulting.',
+    services: sq
+      ? 'Shfletoni fushat e praktikës ligjore dhe shërbimet e konsulencës për biznesin.'
+      : 'Explore legal practice areas and consulting services for businesses.',
+    insights: sq
+      ? 'Udhëzues praktikë për përgatitjen e dokumenteve dhe pyetjeve për konsultë.'
+      : 'Practical guides to preparing documents and questions for a consultation.',
+    contact: sq
+      ? 'Kontaktoni zyrën në Durrës me telefon, email ose WhatsApp.'
+      : 'Contact our Durrës office by phone, email or WhatsApp.',
+    privacy: sq
+      ? 'Si trajtohen të dhënat e kontaktit dhe shërbimet e jashtme.'
+      : 'How contact details and external services are handled.',
+    disclaimer: sq
+      ? 'Qëllimi dhe kufijtë e informacionit të publikuar.'
+      : 'Purpose and limitations of the information published here.',
+  }
   return {
     title,
-    description,
+    entry,
+    description: entry?.[l][1] ?? descriptions[p],
+    frame:
+      entry?.frame ??
+      {
+        home: 0,
+        about: 3,
+        services: 5,
+        insights: 7,
+        contact: 6,
+        privacy: 2,
+        disclaimer: 5,
+      }[p],
+  }
+}
+export function meta(l: Lang, p: Page, slug?: string) {
+  const data = content(l, p, slug)
+  const title = data.title + ' | ' + o.company
+  const url = (language: Lang) => base + path(language, p, slug)
+  const social = {
+    title,
+    description: data.description,
+    images: [base + '/frame' + data.frame + '.webp'],
+  }
+  return {
+    title,
+    description: data.description,
     icons: { icon: '/logo.svg' },
     alternates: {
-      canonical: url,
-      languages: { en: base + path('en', page), sq: base + path('sq', page) },
+      canonical: url(l),
+      languages: { sq: url('sq'), en: url('en'), 'x-default': url('sq') },
     },
     openGraph: {
-      title,
-      description,
-      url,
-      locale: lang === 'sq' ? 'sq_AL' : 'en_GB',
-      images: [base + '/og.jpg'],
+      ...social,
+      locale: l === 'sq' ? 'sq_AL' : 'en_GB',
+      url: url(l),
+      siteName: o.company,
+      type: p === 'insights' && slug ? 'article' : 'website',
     },
-    twitter: {
-      card: 'summary_large_image' as const,
-      title,
-      description,
-      images: [base + '/og.jpg'],
-    },
+    twitter: { ...social, card: 'summary_large_image' as const },
   }
 }
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LegalService',
-  name: 'Lekgegaj Consulting',
+  name: o.company,
   url: base,
-  telephone: phone.slice(4),
-  email,
+  telephone: o.phone.slice(4),
+  email: o.email,
   image: base + '/office.webp',
   logo: base + '/logo.svg',
-  hasMap: maps,
+  hasMap: o.maps,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Durrës',
-    postalCode: '2001',
-    addressCountry: 'AL',
+    addressLocality: o.city,
+    postalCode: o.zip,
+    addressCountry: o.country,
   },
-  geo: { '@type': 'GeoCoordinates', latitude: 41.315067, longitude: 19.445697 },
 }
 
-export function Site({ lang, page }: { lang: Lang; page: Page }) {
-  const tr = (en: string, sq: string) => (lang === 'sq' ? sq : en)
-  const home = page === 'home'
-  const legal = tr('Legal services', 'Shërbime ligjore'),
-    business = tr('Business consulting', 'Konsulencë biznesi')
-  const lines = [
+export function Site({
+  lang: l,
+  page: p,
+  slug,
+}: {
+  lang: Lang
+  page: Page
+  slug?: string
+}) {
+  const sq = l === 'sq',
+    home = p === 'home',
+    tr = (a: string, b: string) => (sq ? a : b)
+  const { title, entry, frame, description } = content(l, p, slug)
+  const url = (page: Page, s?: string) => path(l, page, s)
+  const link = (page: Page, text: string, s?: string) => (
+    <a className="link" href={url(page, s)}>
+      {text}
+      <ArrowUpRight />
+    </a>
+  )
+  const photo = (n: number) => (
+    <Image width={850} height={478} alt="" src={'/small' + n + '.webp'} />
+  )
+  const book = (
+    <a className="btn blue" href={request(l)}>
+      {consult[l]}
+      <ArrowUpRight />
+    </a>
+  )
+  const topic = (item: Entry) => item.topic?.[sq ? 0 : 1]
+  const guideNote = tr(
+    'Ky material është informues. Përpara se të mbështeteni tek ai, kërkoni këshillë për rastin tuaj dhe konfirmoni nëse zyra mund ta trajtojë.',
+    'This guide is for general information. Seek advice specific to your circumstances and confirm whether the firm can assist before relying on it.',
+  )
+  const faq = [
     [
-      [
-        tr('Criminal law', 'E drejta penale'),
-        tr(
-          'Defence and representation in criminal proceedings at every level of the Albanian courts.',
-          'Mbrojtje dhe përfaqësim në çështje penale në të gjitha shkallët e gjykimit në Shqipëri.',
-        ),
-      ],
-      [
-        tr('Civil law', 'E drejta civile'),
-        tr(
-          'Advice and representation in civil disputes, including disagreements over contracts.',
-          'Këshillim dhe përfaqësim në mosmarrëveshje civile, përfshirë ato që lidhen me kontratat.',
-        ),
-      ],
-      [
-        tr('Administrative law', 'E drejta administrative'),
-        tr(
-          'Assistance in dealings and disputes with public authorities.',
-          'Asistencë në marrëdhëniet dhe mosmarrëveshjet me institucionet publike.',
-        ),
-      ],
-      [
-        tr('Family law', 'E drejta familjare'),
-        tr(
-          'Guidance on divorce, child custody and inheritance.',
-          'Këshillim për zgjidhjen e martesës, kujdestarinë e fëmijëve dhe trashëgiminë.',
-        ),
-      ],
-      [
-        tr('Immigration and residence', 'Emigracioni dhe qëndrimi'),
-        tr(
-          'Support with visas, residence permits and procedures to lift expulsion orders.',
-          'Asistencë për viza, leje qëndrimi dhe procedura për heqjen e urdhrave të dëbimit.',
-        ),
-      ],
+      tr('Si mund të kërkoj një konsultë?', 'How do I request a consultation?'),
+      tr(
+        'Butoni i konsultës hap WhatsApp me një mesazh të përgatitur. Dërgojeni ose telefononi zyrën. Takimi caktohet pasi të konfirmojmë orarin.',
+        'The consultation button opens WhatsApp with a suggested message. Send it or call the office. An appointment is arranged once we confirm a time.',
+      ),
     ],
     [
-      [
-        tr('Business development', 'Zhvillimi i biznesit'),
-        tr(
-          'Market analysis to identify where and how your company can expand.',
-          'Analizë e tregut për të identifikuar mundësitë e zgjerimit të kompanisë suaj.',
-        ),
-      ],
-      [
-        tr('Sales and marketing', 'Shitjet dhe marketingu'),
-        tr(
-          'Planning sales channels and marketing strategies around your customers.',
-          'Planifikim i kanaleve të shitjes dhe strategjive të marketingut sipas nevojave të klientëve tuaj.',
-        ),
-      ],
-      [
-        tr('Commercial contracts', 'Kontrata tregtare'),
-        tr(
-          'Drafting and negotiation of agreements with commercial partners.',
-          'Hartim dhe negocim i marrëveshjeve me partnerët tregtarë.',
-        ),
-      ],
-      [
-        tr('Business planning', 'Plane biznesi'),
-        tr(
-          'Business plans and financial projections for new and established companies.',
-          'Plane biznesi dhe parashikime financiare për kompani të reja dhe ekzistuese.',
-        ),
-      ],
-      [
-        tr('Management', 'Menaxhim'),
-        tr(
-          'Review of day-to-day operations and advice on improving business processes.',
-          'Shqyrtim i veprimtarisë së përditshme dhe këshillim për përmirësimin e proceseve të biznesit.',
-        ),
-      ],
+      tr(
+        'Çfarë të përgatis për bisedën e parë?',
+        'What should I prepare for the first conversation?',
+      ),
+      tr(
+        'Përmblidhni çështjen në pak fjali. Shënoni datat dhe çdo afat të afërt. Prisni udhëzime përpara se të dërgoni të dhëna të ndjeshme.',
+        'Summarise the issue in a few sentences. Note key dates and upcoming deadlines. Wait for guidance before sharing sensitive information.',
+      ),
+    ],
+    [
+      tr(
+        'A mund t’ju kontaktoj nga jashtë Shqipërisë?',
+        'Can I contact you from outside Albania?',
+      ),
+      tr(
+        'Po. Dërgoni një email ose mesazh në WhatsApp me zonën tuaj kohore dhe përshkrimin e shkurtër të çështjes në Shqipëri.',
+        'Yes. Email or message us on WhatsApp with your time zone and a brief outline of your matter in Albania.',
+      ),
+    ],
+    [
+      tr('Si përcaktohet tarifa?', 'How are fees determined?'),
+      tr(
+        'Kërkoni sqarim për tarifën, shpenzimet e mundshme dhe punën që përfshihet përpara se të vendosni si të vazhdoni.',
+        'Ask about fees, possible expenses and the scope of work before deciding how to proceed.',
+      ),
+    ],
+  ]
+  const approach = [
+    [
+      tr('Biseda e parë', 'Initial conversation'),
+      tr(
+        'Sqarojmë objektivin tuaj dhe përcaktojmë nëse ka afate që kërkojnë vëmendje të menjëhershme.',
+        'We clarify your objective and identify any deadlines that need immediate attention.',
+      ),
+    ],
+    [
+      tr('Vlerësimi', 'Assessment'),
+      tr(
+        'Shqyrtojmë dokumentet dhe diskutojmë mundësitë, rreziqet dhe ndikimin praktik të secilës zgjedhje.',
+        'We review documents and discuss options, risks and the practical consequences of each choice.',
+      ),
+    ],
+    [
+      tr('Hapat e mëtejshëm', 'Next steps'),
+      tr(
+        'Përcaktojmë së bashku fushën e punës, përgjegjësitë dhe mënyrën e komunikimit.',
+        'Together we agree on the scope of work, responsibilities and how to stay in touch.',
+      ),
     ],
   ]
   return (
@@ -167,170 +224,355 @@ export function Site({ lang, page }: { lang: Lang; page: Page }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <a className="skip" href="#main">
-        {tr('Skip to content', 'Kaloni te përmbajtja')}
+        {tr('Kaloni te përmbajtja', 'Skip to content')}
       </a>
-      <Hero lang={lang} page={page} />
-      <main id="main">
-        {(home || page === 'about') && (
-          <section id="about" className="wrap split">
-            <Image src="/advice.webp" width={780} height={550} alt="" />
+      <Hero lang={l} page={p} slug={slug} title={title} frame={frame} />
+      <main id="main" tabIndex={-1}>
+        {(home || p === 'about') && (
+          <section className="wrap split">
             <div>
-              <div className="label">{names[lang].about}</div>
-              <h2>Lekgegaj Consulting</h2>
+              <div className="label">{names[l].about}</div>
+              <h2>{o.company}</h2>
               <p>
                 {tr(
-                  'From our office in Durrës, we advise individuals, families and companies in Albania and abroad. Our work ranges from family and civil proceedings to commercial negotiations and business planning.',
-                  'Nga zyra jonë në Durrës këshillojmë individë, familje dhe kompani në Shqipëri dhe jashtë saj. Puna jonë përfshin çështje familjare dhe civile, negociata tregtare dhe planifikim biznesi.',
+                  'Nga zyra jonë në Durrës, përfaqësojmë individë dhe familje në gjykatat shqiptare dhe ndihmojmë kompani në Shqipëri dhe jashtë saj të planifikojnë zhvillimin dhe të negociojnë kontrata.',
+                  'From our Durrës office, we represent individuals and families in Albanian courts and help companies in Albania and abroad plan growth and negotiate contracts.',
                 )}
               </p>
               {home ? (
-                <a className="textlink" href={path(lang, 'about')}>
-                  {tr('Meet the firm', 'Njihuni me ne')}
-                  <ArrowUpRight />
-                </a>
+                link('about', tr('Njihuni me ne', 'About the firm'))
               ) : (
                 <>
-                  <h3>Av. Tone Lekgegaj</h3>
-                  {legal}
-                  <h3>Pjerin Lekgegaj</h3>
-                  {business}
+                  <h3>{tr('Parimet tona', 'Our principles')}</h3>
+                  <p>
+                    {tr(
+                      'Në çdo bisedë synojmë qartësi dhe diskrecion. Dallojmë faktet nga supozimet, shpjegojmë çfarë mbetet e pasigurt dhe përfshijmë klientin në vendimet që ndikojnë në çështjen e tij.',
+                      'We value clarity and discretion in every conversation. We separate facts from assumptions, explain what remains uncertain and involve clients in decisions affecting their matters.',
+                    )}
+                  </p>
                 </>
               )}
             </div>
+            {photo(4)}
           </section>
         )}
-        {(home || page === 'services') && (
-          <section id="services" className="dark">
+        {(home || (p === 'services' && !slug)) && (
+          <section className="tint">
             <div className="wrap">
-              <div className="label">Lekgegaj Consulting</div>
-              <h2>{tr('Our services', 'Shërbimet tona')}</h2>
-              <div className="split">
-                {[Scale, Briefcase].map((Icon, i) => (
-                  <article key={i} id={i ? 'business' : 'legal'}>
-                    <Icon size={36} strokeWidth={1.25} />
-                    <h3>{i ? business : legal}</h3>
-                    {lines[i].map(([title, desc]) => (
-                      <details key={title} open={!home}>
-                        <summary>
-                          {title}
-                          <Plus size={18} />
-                        </summary>
-                        <p>{desc}</p>
-                      </details>
-                    ))}
-                    <a
-                      className="textlink"
-                      href={
-                        home
-                          ? path(lang, 'services') +
-                            (i ? '#business' : '#legal')
-                          : '#office'
-                      }
-                    >
-                      {home
-                        ? tr('View services', 'Shihni shërbimet')
-                        : tr('Discuss your needs', 'Flisni me ne')}
+              <div className="label">{tr('Shërbimet', 'Services')}</div>
+              <h2>{tr('Fushat e praktikës', 'Practice areas')}</h2>
+              <div className="practices">
+                {catalog.services
+                  .slice(0, home ? 8 : undefined)
+                  .map((item, i) => (
+                    <a href={url('services', item.slug)} key={item.slug}>
+                      <small>{String(i + 1).padStart(2, '0')}</small>
+                      <span>{item[l][0]}</span>
                       <ArrowUpRight />
                     </a>
-                  </article>
+                  ))}
+              </div>
+              {home &&
+                link('services', tr('Të gjitha shërbimet', 'All services'))}
+            </div>
+          </section>
+        )}
+        {home && (
+          <section className="feature">
+            <div className="wrap split">
+              {photo(5)}
+              <div>
+                <div className="label">
+                  {tr('Përfaqësim gjyqësor', 'Litigation')}
+                </div>
+                <h2>{tr('Mbrojtje penale', 'Criminal defence')}</h2>
+                <p>
+                  {tr(
+                    'Një thirrje ose një seancë e afërt kërkon vëmendje të menjëhershme. Ofrojmë mbrojtje dhe përfaqësim në të gjitha shkallët e gjykimit në Shqipëri.',
+                    'A summons or an upcoming hearing calls for prompt attention. We provide defence and representation at all levels of the Albanian courts.',
+                  )}
+                </p>
+                {link(
+                  'services',
+                  tr('Mbrojtja në çështje penale', 'Explore criminal defence'),
+                  'criminal-defence',
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+        {(home || (p === 'services' && !slug)) && (
+          <section className="wrap">
+            <div className="label">
+              {tr('Biznes dhe investime', 'Business & investment')}
+            </div>
+            <h2>{tr('Biznesi në Shqipëri', 'Doing business in Albania')}</h2>
+            <div className="grid3">
+              {[
+                [
+                  4,
+                  tr(
+                    'Konsulencë për kompani',
+                    'Business & corporate consulting',
+                  ),
+                  tr(
+                    'Planifikim biznesi, zhvillim tregu dhe negociata me partnerë tregtarë.',
+                    'Business planning, market development and negotiations with trading partners.',
+                  ),
+                  url('services', 'business'),
+                ],
+                [
+                  1,
+                  tr(
+                    'Klientë dhe investitorë të huaj',
+                    'International clients & investors',
+                  ),
+                  tr(
+                    'Pyetje që ia vlen të sqaroni para një investimi në Shqipëri.',
+                    'A guide to questions worth asking before investing in Albania.',
+                  ),
+                  url('insights', 'investment'),
+                ],
+                [
+                  2,
+                  tr('Pasuritë e paluajtshme', 'Real estate & property'),
+                  tr(
+                    'Udhëzues për organizimin e dokumenteve përpara një transaksioni.',
+                    'A guide to organising documents before a property transaction.',
+                  ),
+                  url('insights', 'property'),
+                ],
+              ].map(([n, t, d, h]) => (
+                <a key={t} className="card" href={String(h)}>
+                  <div>{photo(Number(n))}</div>
+                  <h3>
+                    {t}
+                    <ArrowUpRight />
+                  </h3>
+                  <p>{d}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+        {(home || p === 'about') && (
+          <section className="tint">
+            <div className="wrap">
+              <h2>{tr('Si punojmë', 'Our approach')}</h2>
+              <div className="grid3">
+                {approach.map(([t, d], i) => (
+                  <div key={t}>
+                    <div className="label">0{i + 1}</div>
+                    <h3>{t}</h3>
+                    <p>{d}</p>
+                  </div>
                 ))}
               </div>
             </div>
           </section>
         )}
-        {(home || page === 'about') && (
+        {(home || (p === 'insights' && !slug)) && (
           <section className="wrap">
-            <div className="label">{tr('Our approach', 'Qasja jonë')}</div>
-            <h2>{tr('Why Lekgegaj Consulting', 'Pse Lekgegaj Consulting')}</h2>
-            <div className="benefits">
-              {[
-                [
-                  tr('Court representation', 'Përfaqësim gjyqësor'),
-                  tr(
-                    'We represent clients at every level of the Albanian court system.',
-                    'Përfaqësojmë klientët në të gjitha shkallët e gjykimit në Shqipëri.',
-                  ),
-                ],
-                [
-                  tr('Two perspectives', 'Dy këndvështrime'),
-                  tr(
-                    'When a contract affects your business plans, we consider both the legal terms and the commercial impact.',
-                    'Kur një kontratë ndikon në planet tuaja, shqyrtojmë si kushtet ligjore, ashtu edhe ndikimin tregtar.',
-                  ),
-                ],
-                [
-                  tr('Personal guidance', 'Këshillim individual'),
-                  tr(
-                    'We start by listening to your priorities, then explain your options and agree on the next steps with you.',
-                    'Fillimisht dëgjojmë prioritetet tuaja, më pas shpjegojmë mundësitë dhe vendosim së bashku për hapat e mëtejshëm.',
-                  ),
-                ],
-              ].map(([title, desc], i) => (
-                <article key={title}>
-                  <em>0{i + 1}</em>
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </article>
+            <div className="label">
+              {tr('Udhëzues praktikë', 'Practical guides')}
+            </div>
+            <h2>{tr('Botime juridike', 'Legal Insights')}</h2>
+            <div className="grid3">
+              {catalog.insights.slice(0, home ? 3 : undefined).map((item) => (
+                <a
+                  className="card"
+                  key={item.slug}
+                  href={url('insights', item.slug)}
+                >
+                  <div>{photo(item.frame)}</div>
+                  <small>{topic(item)}</small>
+                  <h3>
+                    {item[l][0]}
+                    <ArrowUpRight />
+                  </h3>
+                  <p>{item[l][1]}</p>
+                </a>
+              ))}
+            </div>
+            {home ? (
+              link('insights', tr('Të gjitha botimet', 'All insights'))
+            ) : (
+              <p className="note">{guideNote}</p>
+            )}
+          </section>
+        )}
+        {entry && (
+          <section className="wrap reading">
+            <article>
+              <div className="label">{topic(entry) ?? names[l].services}</div>
+              <p className="lead">{description}</p>
+              <h2>
+                {p === 'services'
+                  ? tr('Kur të na kontaktoni', 'When to contact us')
+                  : tr('Çfarë të përgatisni', 'What to prepare')}
+              </h2>
+              <p>{entry[l][2]}</p>
+              <h2>
+                {p === 'services'
+                  ? tr('Si punojmë', 'How we work')
+                  : tr('Hapi tjetër', 'Next step')}
+              </h2>
+              <p>{entry[l][3]}</p>
+              {p === 'insights' && <p className="note">{guideNote}</p>}
+              {book}
+            </article>
+            <aside>
+              <h3>{names[l][p]}</h3>
+              {catalog[p === 'services' ? 'services' : 'insights']
+                .filter((i) => i !== entry)
+                .map((i) => (
+                  <a key={i.slug} href={url(p, i.slug)}>
+                    {i[l][0]}
+                    <ArrowUpRight />
+                  </a>
+                ))}
+            </aside>
+          </section>
+        )}
+        {(home || p === 'contact') && (
+          <section className="wrap faq">
+            <h2>{tr('Pyetje të shpeshta', 'Frequently asked questions')}</h2>
+            <div>
+              {faq.map(([q, a]) => (
+                <details key={q}>
+                  <summary>
+                    {q}
+                    <Plus />
+                  </summary>
+                  <p>{a}</p>
+                </details>
               ))}
             </div>
           </section>
         )}
-        <section id="office" className="dark">
+        {p === 'privacy' && (
+          <section className="wrap prose">
+            <h2>{tr('Komunikimi me zyrën', 'Contacting the office')}</h2>
+            <p>
+              {tr(
+                'Kur na kontaktoni, përdorim të dhënat që jepni për të kuptuar kërkesën dhe për t’ju përgjigjur. Në mesazhin e parë shmangni dokumentet e identifikimit dhe të dhënat e ndjeshme. Për pyetje mbi të dhënat tuaja përdorni emailin më poshtë.',
+                'When you contact us, we use the details you provide to understand and respond to your enquiry. Avoid identity documents and sensitive details in your initial message. For questions about your information, use the email below.',
+              )}
+            </p>
+            <h3>{tr('Shërbimet e jashtme', 'External services')}</h3>
+            <p>
+              {tr(
+                'Faqja shërbehet nga Vercel. Kur ngarkohet harta, shfletuesi lidhet me Google. Kur hapni WhatsApp, lidheni me shërbimin e tij. Këto shërbime mund të marrin adresën IP dhe të dhëna të shfletuesit sipas politikave të tyre.',
+                'Vercel hosts this site. Loading the map connects your browser to Google. Opening a WhatsApp link connects you to WhatsApp. These providers may receive your IP address and browser information under their own privacy policies.',
+              )}
+            </p>
+          </section>
+        )}
+        {p === 'disclaimer' && (
+          <section className="wrap prose">
+            <h2>{tr('Informacion i përgjithshëm', 'General information')}</h2>
+            <p>
+              {guideNote}{' '}
+              {tr(
+                'Leximi i faqes ose dërgimi i një mesazhi nuk krijon marrëdhënie përfaqësimi dhe nuk garanton përgjigje brenda një afati të caktuar. Rezultati i një çështjeje nuk mund të garantohet. Skenat ilustruese përfshijnë imazhe të krijuara me inteligjencë artificiale. Fotografia e zyrës është origjinale.',
+                'Reading this site or sending a message does not establish representation or guarantee a response by a particular deadline. No outcome can be guaranteed. Illustrative scenes include AI-generated imagery. The office photograph is authentic.',
+              )}
+            </p>
+          </section>
+        )}
+        <section className="feature" id="contact">
           <div className="wrap split">
+            <div>
+              <div className="label">{names[l].contact}</div>
+              <h2>{tr('Kërkoni një konsultë', 'Request a consultation')}</h2>
+              <a href={request(l)} className="btn primary">
+                <MessageCircle />
+                {consult[l]}
+              </a>
+            </div>
+            <div className="contacts">
+              <h3>{o.person}</h3>
+              <a href={o.phone}>
+                <Phone />
+                {o.number}
+              </a>
+              <a href={'mailto:' + o.email}>
+                <Mail />
+                {o.email}
+              </a>
+              <a href={o.whatsapp}>
+                <MessageCircle />
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        </section>
+        {(home || p === 'contact') && (
+          <section className="wrap split location">
             <Image
               className="office"
               src="/office.webp"
               width={800}
               height={1483}
               alt={tr(
-                'Entrance to the Lekgegaj Consulting office in Durrës',
-                'Hyrja e zyrës së Lekgegaj Consulting në Durrës',
+                'Fasada e zyrës së Lekgegaj Consulting në Durrës',
+                'Lekgegaj Consulting office facade in Durrës',
               )}
             />
             <div>
-              <div className="label">{names[lang].contact}</div>
-              <h2>{tr('Our office', 'Zyra jonë')}</h2>
-              <a href={maps}>
-                <MapPin />
-                Durrës 2001, Albania
-              </a>
-              <a href={phone}>
-                <Phone />
-                Pjerin · +355 68 208 2624
-              </a>
-              <a href={'mailto:' + email}>
-                <Mail />
-                {email}
-              </a>
-              <div className="flex flex-wrap gap-3 my-6">
-                <a className="gold" href={whatsapp}>
-                  <MessageCircle />
-                  WhatsApp
-                </a>
-                <a className="bordered" href={directions}>
-                  <Navigation />
-                  {tr('Get directions', 'Shihni itinerarin')}
-                </a>
-              </div>
+              <div className="label">{tr('Zyra jonë', 'Our office')}</div>
+              <h2>{o.address[l]}</h2>
+              <p>
+                {tr(
+                  'Kur shikoni përballë fasadës, hyrja e zyrës ndodhet në të majtë.',
+                  'When facing the building, the office entrance is on the left.',
+                )}
+              </p>
               <iframe
                 loading="lazy"
-                title={tr('Office location', 'Vendndodhja e zyrës')}
-                src={maps + '&z=17&output=embed&hl=' + lang}
+                title={tr('Zona e zyrës', 'Office area')}
+                src={o.area + '&hl=' + l}
                 width="100%"
-                height="255"
+                height="300"
                 referrerPolicy="no-referrer-when-downgrade"
               />
+              <div className="actions">
+                <a className="btn blue" href={o.directions}>
+                  <Navigation />
+                  {tr('Udhëzime për rrugën', 'Get Directions')}
+                </a>
+                <a className="link" href={o.maps}>
+                  <MapPin />
+                  {tr('Hap në Google Maps', 'Open in Google Maps')}
+                </a>
+              </div>
+              <p className="note">
+                {tr(
+                  'Harta tregon zonën. Për itinerarin, hapni lidhjen dhe zgjidhni udhëzimet në Google Maps.',
+                  'The map shows the area. For a route, open the link and choose Directions in Google Maps.',
+                )}
+              </p>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
       </main>
       <footer>
-        <div className="wrap flex flex-wrap items-center justify-between gap-6">
-          <span>© 2026 Lekgegaj Consulting</span>
-          <div className="flex flex-wrap gap-5">
-            {pages.map((p) => (
-              <a key={p} href={path(lang, p)}>
-                {names[lang][p]}
+        <div className="wrap">
+          <div className="foot">
+            <a href={url('home')}>
+              <Image src="/logo.svg" alt={o.company} width={165} height={79} />
+            </a>
+            {menu.map((k) => (
+              <a key={k} href={url(k)}>
+                {names[l][k]}
+              </a>
+            ))}
+          </div>
+          <div className="foot">
+            <span>© 2026 {o.company}</span>
+            {(['privacy', 'disclaimer'] as const).map((k) => (
+              <a key={k} href={url(k)}>
+                {names[l][k]}
               </a>
             ))}
           </div>

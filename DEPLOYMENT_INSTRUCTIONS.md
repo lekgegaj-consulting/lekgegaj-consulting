@@ -236,7 +236,7 @@ npm install package@latest
 ```
 NEXT_PUBLIC_SITE_URL=https://lekgegaj-consulting.com
 NEXT_PUBLIC_COMPANY_NAME=Lekgegaj Consulting
-NEXT_PUBLIC_COMPANY_EMAIL=info@lekgegaj-consulting.com
+NEXT_PUBLIC_COMPANY_EMAIL=lekgegaj.consulting@gmail.com
 NEXT_PUBLIC_COMPANY_PHONE_LEGAL=+355 68 208 2624
 NEXT_PUBLIC_COMPANY_PHONE_BUSINESS=+355 68 208 2624
 ```
@@ -339,7 +339,7 @@ npm run dev -- -p 3001
 - GitHub Discussions
 
 ### Contact
-- Email: info@lekgegaj-consulting.com
+- Email: lekgegaj.consulting@gmail.com
 - Phone: +355 68 208 2624
 
 ---
