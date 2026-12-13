@@ -211,8 +211,6 @@ All pages are fully responsive and mobile-optimized.
 
 **Legal Services:**
 - Attorney: Av. Tone Lekgegaj
-- Phone: +355 69 208 2624
-- WhatsApp: wa.me/355692082624
 
 **Business Consulting:**
 - Consultant: Pjerin Lekgegaj
@@ -340,7 +338,7 @@ This project is proprietary and confidential. All rights reserved to Lekgegaj Co
 
 For questions or issues:
 - Email: info@lekgegaj-consulting.com
-- Phone: +355 69 208 2624
+- Phone: +355 68 208 2624
 
 ---
 
