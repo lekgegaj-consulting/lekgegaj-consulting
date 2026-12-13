@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 :root {
-  --deep: #12345a;
-  --royal: #20558a;
+  --deep: #122f49;
+  --royal: #235273;
   --sky: #79b5dc;
   --gold: #c9aa71;
   --warm: #f8f7f4;
@@ -14,6 +14,7 @@
 }
 body {
   color: var(--deep);
+  background: var(--warm);
   font:
     500 16px/1.7 'Manrope Variable',
     sans-serif;
@@ -178,6 +179,7 @@ nav .btn {
 }
 .scene,
 .scene picture,
+.screen,
 .hero:after {
   position: absolute;
   inset: 0;
@@ -186,27 +188,20 @@ nav .btn {
 .scene {
   transform: translateY(var(--shift, 0px));
 }
-.scene picture {
-  opacity: 0;
-  transition: opacity 1.35s;
-}
-.scene picture.active {
-  opacity: 1;
-}
+.screen,
 .scene img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: 62% 50%;
+  object-position: 63% center;
 }
-.active img {
-  animation: drift 12s ease-out both;
+.screen {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  pointer-events: none;
 }
-@keyframes drift {
-  from {
-    transform: scale(1.01);
-  }
-  to {
-    transform: scale(1.085);
-  }
+.screen.running {
+  opacity: 1;
 }
 .hero:after {
   content: '';
@@ -214,23 +209,22 @@ nav .btn {
   background:
     linear-gradient(
       90deg,
-      #0c3059ed 0%,
-      #103860c9 32%,
-      #15467745 64%,
-      #1642710a 88%
+      #0d2b44eb 0%,
+      #123453bd 34%,
+      #15395542 65%,
+      #20384308 88%
     ),
     linear-gradient(
       180deg,
-      #0a2f55a8,
+      #102c4bc4,
       transparent 32%,
       transparent 62%,
-      #0c355fb5
+      #0e2d4bcc
     );
 }
 .intro {
   margin-block: auto;
   padding-block: clamp(55px, 8vh, 135px);
-  animation: enter 0.95s ease both;
 }
 @keyframes enter {
   from {
@@ -277,7 +271,7 @@ h1 {
 }
 em {
   font-style: italic;
-  color: #c1e6ff;
+  color: #f1e1c1;
 }
 .intro p {
   max-width: 32em;
@@ -353,8 +347,10 @@ header .btn:hover,
 .track i {
   display: block;
   height: 100%;
-  background: white;
-  transition: width 0.55s;
+  background: #efd3a0;
+  transform-origin: left;
+  transform: scaleX(var(--played, 0));
+  transition: transform 0.24s linear;
 }
 .controls button {
   justify-content: center;
@@ -457,7 +453,7 @@ p {
   transform: translate(3px, -3px);
 }
 .tint {
-  background: #eef5fa;
+  background: #e9eff0;
 }
 .feature,
 footer {
@@ -683,6 +679,7 @@ footer {
       ),
       linear-gradient(90deg, #10386091, transparent);
   }
+  .screen,
   .scene img {
     object-position: 70% center;
   }
@@ -838,19 +835,142 @@ footer {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      #102f48 0%,
+      #163956 76%,
+      #16395600 100%
+    );
+    animation: curtain 0.58s cubic-bezier(0.55, 0.02, 0.26, 1) both;
   }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.35s;
+  @keyframes curtain {
+    from {
+      transform: translateX(0);
+      opacity: 0.82;
+    }
+    to {
+      transform: translateX(-102%);
+      opacity: 0;
+    }
+  }
+  .hero .scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: var(--deep);
+    transition: opacity 0.15s ease;
+  }
+  body:has(a[href^='/']:active) .hero .scene::after {
+    opacity: 0.4;
+  }
+  .intro .label,
+  .intro p,
+  .intro .actions,
+  .bottom,
+  .compact h1 {
+    animation: enter 0.8s cubic-bezier(0.2, 0.72, 0.31, 1) both;
+  }
+  .intro p {
+    animation-delay: 0.31s;
+  }
+  .intro .actions {
+    animation-delay: 0.43s;
+  }
+  .bottom {
+    animation-delay: 0.52s;
+  }
+  .intro h1 :is(span, em) {
+    display: inline-block;
+    animation: headline 1.04s cubic-bezier(0.19, 0.75, 0.17, 1) both;
+  }
+  .intro h1 em {
+    animation-delay: 0.14s;
+  }
+  @keyframes headline {
+    from {
+      clip-path: inset(0 -10% 100%);
+      transform: translateY(0.44em);
+      opacity: 0;
+    }
+    to {
+      clip-path: inset(-18% -10% -28%);
+      transform: none;
+      opacity: 1;
+    }
   }
   @supports (animation-timeline: view()) {
-    main :is(h2, .card, .split > img, .practices a, article, .grid3 > div) {
+    main
+      :is(
+        h2,
+        .practices a,
+        article,
+        .grid3 > div,
+        .card,
+        .faq details,
+        .contacts,
+        .location > div
+      ) {
       animation: enter linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+      animation-range: entry 0% entry 34%;
     }
+    main .split > img:not(.office) {
+      animation: unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 68%;
+    }
+    @keyframes unveil {
+      from {
+        clip-path: inset(0 25% 0 0);
+        opacity: 0.48;
+        translate: 0 3vh;
+      }
+      to {
+        clip-path: inset(0);
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    .card img {
+      animation: depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes depth {
+      from {
+        object-position: 50% 20%;
+      }
+      to {
+        object-position: 50% 85%;
+      }
+    }
+    .label:before {
+      transform-origin: left;
+      animation: rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes rule {
+      from {
+        transform: scaleX(0.1);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .hero:not(.compact) .screen {
+    object-position: center;
   }
 }
 @media (prefers-reduced-motion: reduce) {

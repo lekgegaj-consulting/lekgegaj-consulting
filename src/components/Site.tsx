@@ -474,8 +474,8 @@ export function Site({
             <p>
               {guideNote}{' '}
               {tr(
-                'Leximi i faqes ose dërgimi i një mesazhi nuk krijon marrëdhënie përfaqësimi dhe nuk garanton përgjigje brenda një afati të caktuar. Rezultati i një çështjeje nuk mund të garantohet. Skenat ilustruese përfshijnë imazhe të krijuara me inteligjencë artificiale. Fotografia e zyrës është origjinale.',
-                'Reading this site or sending a message does not establish representation or guarantee a response by a particular deadline. No outcome can be guaranteed. Illustrative scenes include AI-generated imagery. The office photograph is authentic.',
+                'Leximi i faqes ose dërgimi i një mesazhi nuk krijon marrëdhënie përfaqësimi dhe nuk garanton përgjigje brenda një afati të caktuar. Rezultati i një çështjeje nuk mund të garantohet. Filmi dhe skenat ilustruese janë animacione dhe imazhe të krijuara me inteligjencë artificiale. Ato nuk janë xhirime dokumentare të Shqipërisë. Fotografia e zyrës është origjinale.',
+                'Reading this site or sending a message does not establish representation or guarantee a response by a particular deadline. No outcome can be guaranteed. The film combines animation and AI-generated imagery. It is an illustration, not documentary footage of Albania. The office photograph is authentic.',
               )}
             </p>
           </section>

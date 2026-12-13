@@ -1,5 +1,6 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useCinema } from './useCinema'
 import Image from 'next/image'
 import {
   ArrowDown,
@@ -39,56 +40,19 @@ export function Hero({
   const sq = lang === 'sq',
     home = page === 'home'
   const [open, setOpen] = useState(false)
-  const [solid, setSolid] = useState(false)
-  const [index, setIndex] = useState(frame)
-  const [playing, setPlaying] = useState(false)
-  const [loaded, setLoaded] = useState([frame])
-  const hero = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    const reset = () => setPlaying(home && !motion.matches)
-    reset()
-    function scroll() {
-      setSolid(scrollY > 30)
-      if (scrollY < innerHeight)
-        hero.current?.style.setProperty(
-          '--shift',
-          !motion.matches && innerWidth > 800 ? scrollY * 0.14 + 'px' : '0px',
-        )
-    }
-    scroll()
-    motion.addEventListener('change', reset)
-    window.addEventListener('scroll', scroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', scroll)
-      motion.removeEventListener('change', reset)
-    }
-  }, [home])
-  useEffect(() => {
-    if (!playing) return
-    const timer = setInterval(() => {
-      if (!document.hidden && scrollY < innerHeight)
-        setIndex((i) => (i + 1) % 8)
-    }, 8500)
-    return () => clearInterval(timer)
-  }, [playing])
-  useEffect(() => {
-    const timer = setTimeout(
-      () =>
-        setLoaded((current) =>
-          Array.from(
-            new Set([...current, index, ...(playing ? [(index + 1) % 8] : [])]),
-          ),
-        ),
-      900,
-    )
-    return () => clearTimeout(timer)
-  }, [index, playing])
-  function step(delta: number) {
-    setPlaying(false)
-    setIndex((index + delta + 8) % 8)
-  }
+  const {
+    hero,
+    solid,
+    index,
+    playing,
+    progress,
+    failed,
+    step,
+    togglePlayback,
+    showingFilm,
+    videoProps,
+  } = useCinema(home, frame)
   const book = (
     <a className="btn primary" href={request(lang)}>
       {consult[lang]}
@@ -166,20 +130,28 @@ export function Hero({
       </header>
       <div className={home ? 'hero' : 'hero compact'} ref={hero}>
         <div className="scene">
-          {Array.from(new Set([...loaded, index])).map((i) => (
-            <picture key={i} className={index === i ? 'active' : ''}>
-              <source
-                media="(max-width:750px)"
-                srcSet={'/small' + i + '.webp'}
-              />
-              <Image
-                priority={i === frame}
-                fill
-                src={'/frame' + i + '.webp'}
-                alt=""
-              />
-            </picture>
-          ))}
+          <picture>
+            <source
+              media="(max-width:750px)"
+              srcSet={'/small' + (showingFilm ? frame : index) + '.webp'}
+            />
+            <Image
+              priority
+              fill
+              src={'/frame' + (showingFilm ? frame : index) + '.webp'}
+              alt=""
+            />
+          </picture>
+          <video
+            {...videoProps}
+            className={showingFilm ? 'screen running' : 'screen'}
+            aria-hidden="true"
+            muted
+            playsInline
+            disablePictureInPicture
+            preload="none"
+            loop={home}
+          />
         </div>
         <div className="wrap intro">
           <div className="label">
@@ -197,7 +169,7 @@ export function Hero({
           {home ? (
             <>
               <h1>
-                {sq ? 'Konsulencë ligjore' : 'Legal & Business'}
+                <span>{sq ? 'Konsulencë ligjore' : 'Legal & Business'}</span>
                 <br />
                 <em>{sq ? 'dhe biznesi' : 'Consulting'}</em>
               </h1>
@@ -226,25 +198,36 @@ export function Hero({
           <div className="wrap bottom">
             <div className="controls">
               <button
-                aria-label={sq ? 'Prapa' : 'Previous'}
+                aria-label={sq ? 'Skena e mëparshme' : 'Previous scene'}
                 onClick={() => step(-1)}
               >
                 <ArrowLeft />
               </button>
-              <button aria-label={sq ? 'Para' : 'Next'} onClick={() => step(1)}>
+              <button
+                aria-label={sq ? 'Skena tjetër' : 'Next scene'}
+                onClick={() => step(1)}
+              >
                 <ArrowRight />
               </button>
               <span>0{index + 1}</span>
               <div className="track">
-                <i style={{ width: (index + 1) * 12.5 + '%' }} />
+                <i
+                  ref={progress}
+                  style={
+                    showingFilm
+                      ? undefined
+                      : { transform: 'scaleX(' + (index + 1) / 8 + ')' }
+                  }
+                />
               </div>
               08
               <button
                 className="pause"
+                disabled={failed}
                 aria-label={
                   playing ? (sq ? 'Ndalo' : 'Pause') : sq ? 'Luaj' : 'Play'
                 }
-                onClick={() => setPlaying(!playing)}
+                onClick={togglePlayback}
               >
                 {playing ? <Pause /> : <Play />}
               </button>

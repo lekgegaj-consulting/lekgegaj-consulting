@@ -8,3 +8,9 @@ The default Albanian site is at /. English pages use /en. Legacy /sq URLs and ea
 - Both map buttons use the owner's original Google Maps short link. Select Directions in Google Maps. The embedded area is centred between the two supplied points, with no unverified business pin or precise geo schema.
 - Consultation opens a WhatsApp draft. Email, direct chat and phone are available separately. There is no automatic appointment confirmation.
 - Preview only. Production release requires explicit owner approval.
+
+## Cinematic preview
+
+The 32-second silent film in public/cinema uses original rendered animation with generated scenery. Business figures are animated silhouettes. No shot should be described as location footage. The widescreen and portrait edits have eight chapters of four seconds each, with matching keyframes for seeking. The numbered MP4 files are short, single-play chapter excerpts for internal pages. Keep these timings in sync with src/components/useCinema.ts when changing the edit.
+
+Check the landing page with motion enabled and disabled. The film should pause below the fixed header, resume on return unless paused by the visitor, and stay unloaded until Play when reduced motion or data saving is enabled.
