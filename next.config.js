@@ -1,7 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return [{ source: '/sq/:path*', destination: '/:path*', permanent: false }]
+    const aliases = {
+      'criminal-law': 'criminal-defence',
+      'civil-law': 'civil',
+      'family-law': 'family',
+      'administrative-law': 'administrative',
+      'commercial-contracts': 'contracts',
+      'business-consulting': 'business',
+    }
+    return [
+      ...Object.entries(aliases).flatMap(([oldSlug, newSlug]) =>
+        ['', '/sq', '/en'].map((prefix) => ({
+          source: prefix + '/services/' + oldSlug,
+          destination: (prefix === '/sq' ? '' : '/en') + '/services/' + newSlug,
+          permanent: false,
+        })),
+      ),
+      { source: '/sq/:path*', destination: '/:path*', permanent: false },
+    ]
   },
   reactStrictMode: true,
   swcMinify: true,
