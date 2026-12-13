@@ -8,6 +8,7 @@ import {
   Navigation,
   MessageCircle,
 } from 'lucide-react'
+import { still } from '@/lib/film'
 import { Hero } from './Hero'
 import { catalog, Entry } from '@/lib/content'
 import {
@@ -69,11 +70,11 @@ function content(l: Lang, p: Page, slug?: string) {
     frame:
       entry?.frame ??
       {
-        home: 0,
-        about: 3,
+        home: 8,
+        about: 6,
         services: 5,
         insights: 7,
-        contact: 6,
+        contact: 0,
         privacy: 2,
         disclaimer: 5,
       }[p],
@@ -86,7 +87,7 @@ export function meta(l: Lang, p: Page, slug?: string) {
   const social = {
     title,
     description: data.description,
-    images: [base + '/frame' + data.frame + '.webp'],
+    images: [base + still(data.frame)],
   }
   return {
     title,
@@ -145,7 +146,7 @@ export function Site({
     </a>
   )
   const photo = (n: number) => (
-    <Image width={850} height={478} alt="" src={'/small' + n + '.webp'} />
+    <Image width={850} height={478} alt="" src={still(n, true)} />
   )
   const book = (
     <a className="btn blue" href={request(l)}>
@@ -226,10 +227,24 @@ export function Site({
       <a className="skip" href="#main">
         {tr('Kaloni te përmbajtja', 'Skip to content')}
       </a>
-      <Hero lang={l} page={p} slug={slug} title={title} frame={frame} />
+      <Hero
+        searchItems={(['services', 'insights'] as const).flatMap((group) =>
+          catalog[group].map((item) => ({
+            title: item[l][0],
+            description: item[l][1],
+            group: names[l][group],
+            href: url(group, item.slug),
+          })),
+        )}
+        lang={l}
+        page={p}
+        slug={slug}
+        title={title}
+        frame={frame}
+      />
       <main id="main" tabIndex={-1}>
         {(home || p === 'about') && (
-          <section className="wrap split">
+          <section className="wrap split firm">
             <div>
               <div className="label">{names[l].about}</div>
               <h2>{o.company}</h2>
@@ -257,7 +272,7 @@ export function Site({
           </section>
         )}
         {(home || (p === 'services' && !slug)) && (
-          <section className="tint">
+          <section className="tint practicesSection">
             <div className="wrap">
               <div className="label">{tr('Shërbimet', 'Services')}</div>
               <h2>{tr('Fushat e praktikës', 'Practice areas')}</h2>
@@ -278,7 +293,7 @@ export function Site({
           </section>
         )}
         {home && (
-          <section className="feature">
+          <section className="feature defence">
             <div className="wrap split">
               {photo(5)}
               <div>
@@ -302,7 +317,7 @@ export function Site({
           </section>
         )}
         {(home || (p === 'services' && !slug)) && (
-          <section className="wrap">
+          <section className="wrap business">
             <div className="label">
               {tr('Biznes dhe investime', 'Business & investment')}
             </div>
@@ -356,7 +371,7 @@ export function Site({
           </section>
         )}
         {(home || p === 'about') && (
-          <section className="tint">
+          <section className="tint method">
             <div className="wrap">
               <h2>{tr('Si punojmë', 'Our approach')}</h2>
               <div className="grid3">
@@ -372,7 +387,7 @@ export function Site({
           </section>
         )}
         {(home || (p === 'insights' && !slug)) && (
-          <section className="wrap">
+          <section className="wrap insights">
             <div className="label">
               {tr('Udhëzues praktikë', 'Practical guides')}
             </div>
@@ -462,8 +477,8 @@ export function Site({
             <h3>{tr('Shërbimet e jashtme', 'External services')}</h3>
             <p>
               {tr(
-                'Faqja shërbehet nga Vercel. Kur ngarkohet harta, shfletuesi lidhet me Google. Kur hapni WhatsApp, lidheni me shërbimin e tij. Këto shërbime mund të marrin adresën IP dhe të dhëna të shfletuesit sipas politikave të tyre.',
-                'Vercel hosts this site. Loading the map connects your browser to Google. Opening a WhatsApp link connects you to WhatsApp. These providers may receive your IP address and browser information under their own privacy policies.',
+                'Kur ngarkohet harta, shfletuesi lidhet me Google. Kur hapni WhatsApp, lidheni me shërbimin e tij. Këto shërbime mund të marrin adresën IP dhe të dhëna të shfletuesit sipas politikave të tyre.',
+                'Loading the map connects your browser to Google. Opening a WhatsApp link connects you to WhatsApp. These providers may receive your IP address and browser information under their own privacy policies.',
               )}
             </p>
           </section>
@@ -475,7 +490,7 @@ export function Site({
               {guideNote}{' '}
               {tr(
                 'Leximi i faqes ose dërgimi i një mesazhi nuk krijon marrëdhënie përfaqësimi dhe nuk garanton përgjigje brenda një afati të caktuar. Rezultati i një çështjeje nuk mund të garantohet. Filmi dhe skenat ilustruese janë animacione dhe imazhe të krijuara me inteligjencë artificiale. Ato nuk janë xhirime dokumentare të Shqipërisë. Fotografia e zyrës është origjinale.',
-                'Reading this site or sending a message does not establish representation or guarantee a response by a particular deadline. No outcome can be guaranteed. The film combines animation and AI-generated imagery. It is an illustration, not documentary footage of Albania. The office photograph is authentic.',
+                'Reading this site or sending a message does not establish representation or guarantee a response by a particular deadline. No outcome can be guaranteed. The film combines animation and AI-generated imagery. It illustrates the themes of the practice. The scenes do not document actual places or events in Albania. The office photograph is authentic.',
               )}
             </p>
           </section>
@@ -570,6 +585,12 @@ export function Site({
           </div>
           <div className="foot">
             <span>© 2026 {o.company}</span>
+            {process.env.NEXT_PUBLIC_REVIEW && (
+              <a href="/film/coast.mp4">
+                {tr('Filmi ilustrues', 'Illustrative film')} · 00:45 ·{' '}
+                {process.env.NEXT_PUBLIC_REVIEW}
+              </a>
+            )}
             {(['privacy', 'disclaimer'] as const).map((k) => (
               <a key={k} href={url(k)}>
                 {names[l][k]}
