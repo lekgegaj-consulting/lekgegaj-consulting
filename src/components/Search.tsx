@@ -16,7 +16,15 @@ const normal = (value: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
 
-export function Search({ lang, items }: { lang: Lang; items: SearchItem[] }) {
+export function Search({
+  lang,
+  items,
+  onOpen,
+}: {
+  lang: Lang
+  items: SearchItem[]
+  onOpen: () => void
+}) {
   const modal = useRef<HTMLDialogElement>(null)
   const hits = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
@@ -36,6 +44,7 @@ export function Search({ lang, items }: { lang: Lang; items: SearchItem[] }) {
         aria-label={label}
         aria-haspopup="dialog"
         onClick={() => {
+          onOpen()
           setQuery('')
           modal.current?.showModal()
           hits.current?.scrollTo(0, 0)

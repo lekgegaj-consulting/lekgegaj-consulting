@@ -587,8 +587,15 @@ export function Site({
             <span>© 2026 {o.company}</span>
             {process.env.NEXT_PUBLIC_REVIEW && (
               <a href="/film/coast.mp4">
-                {tr('Filmi ilustrues', 'Illustrative film')} · 00:45 ·{' '}
-                {process.env.NEXT_PUBLIC_REVIEW}
+                <span className="desktopEdition">
+                  {tr('Filmi ilustrues', 'Illustrative film')} · 00:45 ·{' '}
+                  {process.env.NEXT_PUBLIC_REVIEW}
+                </span>
+                <span className="mobileEdition">
+                  {tr('Filmi ilustrues', 'Illustrative film')} · 00:45 ·{' '}
+                  {process.env.NEXT_PUBLIC_MOBILE_REVIEW ??
+                    process.env.NEXT_PUBLIC_REVIEW}
+                </span>
               </a>
             )}
             {(['privacy', 'disclaimer'] as const).map((k) => (

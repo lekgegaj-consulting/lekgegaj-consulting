@@ -23,13 +23,19 @@ export function useCinema(home: boolean, frame: number) {
     if (v.error) return
     if (!v.hasAttribute('src')) {
       const file = home
-        ? matchMedia('(max-width: 900px)').matches
+        ? matchMedia(
+            '(max-width: 900px), (pointer: coarse) and (max-width: 1024px)',
+          ).matches
           ? 'compact'
           : 'coast'
         : String(frame)
+      v.defaultMuted = true
       v.muted = true
+      v.playsInline = true
       v.src = cinema + file + '.mp4'
       if (offset) v.currentTime = offset
+    } else if (v.ended) {
+      v.currentTime = 0
     }
     v.play().catch((e) => {
       if (e.name === 'AbortError') return
@@ -109,6 +115,10 @@ export function useCinema(home: boolean, frame: number) {
         setVisible(true)
       },
       onPause: () => setPlaying(false),
+      onEnded: () => {
+        requested.current = false
+        setPlaying(false)
+      },
       onError: () => {
         setFailed(true)
         setPlaying(false)

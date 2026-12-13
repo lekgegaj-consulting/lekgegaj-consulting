@@ -68,7 +68,11 @@ export function Hero({
     <>
       <header
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+          if (
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget)
+          )
+            setOpen(false)
         }}
         className={open ? 'open' : ''}
         onKeyDown={(e) => {
@@ -78,6 +82,13 @@ export function Hero({
           }
         }}
       >
+        {open && (
+          <div
+            className="navShade"
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+          />
+        )}
         <div className="wrap bar">
           <a href={path(lang, 'home')}>
             <Image
@@ -89,7 +100,11 @@ export function Hero({
               alt={office.company}
             />
           </a>
-          <Search lang={lang} items={searchItems} />
+          <Search
+            lang={lang}
+            items={searchItems}
+            onOpen={() => setOpen(false)}
+          />
           <div className="lang">
             {(['sq', 'en'] as const).map((l) => (
               <a
@@ -142,10 +157,16 @@ export function Hero({
         </div>
       </header>
       <div className={home ? 'hero' : 'hero compact'} ref={hero}>
-        <div className="scene">
+        <div className="scene" data-shot={home ? shots[index] : frame}>
           <picture>
-            <source media="(max-width:750px)" srcSet={still(poster, true)} />
-            <Image priority fill src={still(poster)} alt="" />
+            <source media="(max-width:900px)" srcSet={still(poster, true)} />
+            <Image
+              loading="eager"
+              fetchPriority="high"
+              fill
+              src={still(poster)}
+              alt=""
+            />
           </picture>
           <video
             {...videoProps}
@@ -158,6 +179,17 @@ export function Hero({
             loop={home}
           />
         </div>
+        {!home && !failed && (
+          <button
+            className="clipToggle"
+            onClick={togglePlayback}
+            aria-label={
+              playing ? (sq ? 'Ndalo' : 'Pause') : sq ? 'Luaj' : 'Play'
+            }
+          >
+            {playing ? <Pause /> : <Play />}
+          </button>
+        )}
         <div className="wrap intro">
           <div className="label">
             {slug ? (
