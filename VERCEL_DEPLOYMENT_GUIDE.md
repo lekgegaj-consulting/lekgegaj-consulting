@@ -40,7 +40,7 @@ If you need to add environment variables:
    ```
    NEXT_PUBLIC_SITE_URL=https://your-domain.com
    NEXT_PUBLIC_COMPANY_NAME=Lekgegaj Consulting
-   NEXT_PUBLIC_COMPANY_EMAIL=info@lekgegaj-consulting.com
+   NEXT_PUBLIC_COMPANY_EMAIL=lekgegaj.consulting@gmail.com
    ```
 
 ---

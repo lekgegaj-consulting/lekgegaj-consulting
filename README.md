@@ -211,8 +211,6 @@ All pages are fully responsive and mobile-optimized.
 
 **Legal Services:**
 - Attorney: Av. Tone Lekgegaj
-- Phone: +355 69 208 2624
-- WhatsApp: wa.me/355692082624
 
 **Business Consulting:**
 - Consultant: Pjerin Lekgegaj
@@ -220,7 +218,7 @@ All pages are fully responsive and mobile-optimized.
 - WhatsApp: wa.me/355682082624
 
 **General Inquiries:**
-- Email: info@lekgegaj-consulting.com
+- Email: lekgegaj.consulting@gmail.com
 - Address: Lagjia nr.11, Rr. "Aleksander Goga", Pazari Bizantin, Durrës, Albania
 
 ---
@@ -339,8 +337,8 @@ This project is proprietary and confidential. All rights reserved to Lekgegaj Co
 ## 📞 Support
 
 For questions or issues:
-- Email: info@lekgegaj-consulting.com
-- Phone: +355 69 208 2624
+- Email: lekgegaj.consulting@gmail.com
+- Phone: +355 68 208 2624
 
 ---
 

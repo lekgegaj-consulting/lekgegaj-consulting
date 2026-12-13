@@ -126,20 +126,18 @@ Durrës, Albania
 **Icon:** Scale/Balance  
 **Title:** Attorney at Law  
 **Name:** Av. Tone Lekgegaj  
-**Phone:** +355 69 208 2624  
-**Button:** "Call Now" / "WhatsApp"
 
 **Business Consulting**
 **Icon:** Briefcase  
 **Title:** Business & Legal Consultant  
 **Name:** Pjerin Lekgegaj  
-**Phone:** +355 68 208 2624  
+**Phone:** +355 68 208 2624
 **Button:** "Call Now" / "WhatsApp"
 
 **General Inquiries**
 **Icon:** Mail  
 **Title:** Email Us  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Button:** "Send Email"
 
 ---
@@ -314,22 +312,19 @@ We are committed to delivering results that exceed expectations, building long-t
 **Icon:** Scale/Balance  
 **Title:** Attorney at Law  
 **Name:** Av. Tone Lekgegaj  
-**Phone:** +355 69 208 2624  
-**WhatsApp:** wa.me/355692082624  
-**Buttons:** "Call Now" | "WhatsApp"
 
 **Business Consulting**
 **Icon:** Briefcase  
 **Title:** Business & Legal Consultant  
 **Name:** Pjerin Lekgegaj  
-**Phone:** +355 68 208 2624  
-**WhatsApp:** wa.me/355682082624  
+**Phone:** +355 68 208 2624
+**WhatsApp:** wa.me/355682082624
 **Buttons:** "Call Now" | "WhatsApp"
 
 **General Inquiries**
 **Icon:** Mail  
 **Title:** Email Us  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Button:** "Send Email"
 
 ---
@@ -373,8 +368,8 @@ Durrës, Albania
 **Company Name:** Lekgegaj Consulting
 
 **Contact Information:**
-Email: info@lekgegaj-consulting.com  
-Phone: +355 69 208 2624 (Legal) / +355 68 208 2624 (Business)  
+Email: lekgegaj.consulting@gmail.com
+Phone: +355 68 208 2624 (Pjerin)
 Address: Lagjia nr.11, Rr. "Aleksander Goga", Pazari Bizantin, Durrës, Albania
 
 **Quick Links:**
@@ -517,20 +512,18 @@ Durrës, Shqipëri
 **Ikona:** Peshore/Balancë  
 **Titull:** Avokat  
 **Emri:** Av. Tone Lekgegaj  
-**Telefoni:** +355 69 208 2624  
-**Butoni:** "Thirrni Tani" / "WhatsApp"
 
 **Konsultim Biznesi**
 **Ikona:** Çanta  
 **Titull:** Konsulent Biznesi dhe Ligjor  
 **Emri:** Pjerin Lekgegaj  
-**Telefoni:** +355 68 208 2624  
+**Telefoni:** +355 68 208 2624
 **Butoni:** "Thirrni Tani" / "WhatsApp"
 
 **Pyetje të Përgjithshme**
 **Ikona:** Postë  
 **Titull:** Na Dërgoni Email  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Butoni:** "Dërgoni Email"
 
 ---
@@ -705,22 +698,20 @@ Ne jemi të angazhuar për të dhënë rezultate që tejkalojnë pritshmëritë,
 **Ikona:** Peshore/Balancë  
 **Titull:** Avokat  
 **Emri:** Av. Tone Lekgegaj  
-**Telefoni:** +355 69 208 2624  
-**WhatsApp:** wa.me/355692082624  
 **Butonat:** "Thirrni Tani" | "WhatsApp"
 
 **Konsultim Biznesi**
 **Ikona:** Çanta  
 **Titull:** Konsulent Biznesi dhe Ligjor  
 **Emri:** Pjerin Lekgegaj  
-**Telefoni:** +355 68 208 2624  
-**WhatsApp:** wa.me/355682082624  
+**Telefoni:** +355 68 208 2624
+**WhatsApp:** wa.me/355682082624
 **Butonat:** "Thirrni Tani" | "WhatsApp"
 
 **Pyetje të Përgjithshme**
 **Ikona:** Postë  
 **Titull:** Na Dërgoni Email  
-**Email:** info@lekgegaj-consulting.com  
+**Email:** lekgegaj.consulting@gmail.com
 **Butoni:** "Dërgoni Email"
 
 ---
@@ -764,8 +755,8 @@ Durrës, Shqipëri
 **Emri i Kompanisë:** Lekgegaj Consulting
 
 **Informacioni Kontakti:**
-Email: info@lekgegaj-consulting.com  
-Telefoni: +355 69 208 2624 (Ligjor) / +355 68 208 2624 (Biznesi)  
+Email: lekgegaj.consulting@gmail.com
+Telefoni: +355 68 208 2624 (Pjerin)
 Adresa: Lagjia nr.11, Rr. "Aleksander Goga", Pazari Bizantin, Durrës, Shqipëri
 
 **Lidhje të Shpejta:**
